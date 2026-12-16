@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Max Fragman – Independent games and 3D assets</title>
+<meta name="description" content="Max Fragman publishes independent games for Windows, Linux and Android, and game-ready 3D assets for developers.">
+<meta name="theme-color" content="#8a50ea">
+<link rel="canonical" href="https://maxfragman.github.io/">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://maxfragman.github.io/">
+<meta property="og:title" content="Max Fragman">
+<meta property="og:description" content="Independent games and game-ready 3D assets.">
+<meta property="og:image" content="https://maxfragman.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* Colours, type and card shape are the ones of the legal pages. */
+:root { --ink: #1d1530; --muted: #6b6280; --accent: #5b2bc4; --line: #e6e0f2; --bg: #faf8ff; --gold: #ffd45c; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; color-scheme: light; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--accent); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 12px; z-index: 1; background: #fff; padding: 8px 14px; border-radius: 8px; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+main :focus-visible { outline-color: var(--accent); }
+.top :focus-visible, .dark :focus-visible, .mobile :focus-visible { outline-color: var(--gold); }
+
+/* Header and opening */
+.top { background: linear-gradient(135deg, #8a50ea, #4b1fa8 62%, #3a1686); color: #fff; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; padding-top: 16px; padding-bottom: 16px; }
+.brand { margin-right: auto; color: #fff; font-size: 22px; font-weight: 800; text-decoration: none; }
+.brand span { color: var(--gold); }
+.bar nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.bar nav a { color: #fff; padding: 8px 0; text-decoration: none; }
+.bar nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 56px; align-items: center;
+  padding-top: 48px; padding-bottom: 84px; }
+h1 { font-size: clamp(36px, 4.6vw, 56px); font-weight: 800; }
+.hero p { margin: 20px 0 30px; max-width: 34em; font-size: 19px; }
+.covers { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.covers a { display: block; border-radius: 14px; }
+.covers a:nth-child(even) { transform: translateY(32px); }
+.covers img { width: 100%; border-radius: 14px; box-shadow: 0 14px 34px rgba(20, 5, 60, .38); }
+
+/* Buttons */
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.btn { display: inline-block; padding: 11px 22px; border-radius: 10px; background: var(--accent); color: #fff;
+  font-weight: 700; text-decoration: none; }
+.btn:hover { background: #45209a; }
+.btn.gold { background: var(--gold); color: var(--ink); }
+.btn.gold:hover { background: #ffe08a; }
+
+/* Sections */
+section { padding: 76px 0; }
+section h2 { font-size: clamp(28px, 3.2vw, 38px); font-weight: 800; }
+.lead { margin: 12px 0 32px; max-width: 40em; color: var(--muted); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.card h3 { font-size: 26px; font-weight: 800; }
+.card .text { padding: 28px 32px 32px; }
+.card .text p { margin: 12px 0 0; }
+.card .facts { color: var(--muted); font-size: 15px; }
+.card .actions { margin-top: 22px; }
+.wide { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.wide > img { width: 100%; height: 100%; object-fit: cover; }
+.wide .text { align-self: center; padding: 36px 44px; }
+.wide h3 { font-size: 34px; }
+.quote { font-size: 21px; line-height: 1.4; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+.pair .card { display: flex; flex-direction: column; }
+.pair .card > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.pair .text { display: flex; flex-direction: column; flex: 1; }
+.pair .actions { margin-top: auto; padding-top: 22px; }
+
+/* The Android game */
+.mobile { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; margin-top: 24px; padding: 0 56px; border: 0;
+  background: linear-gradient(135deg, #8a50ea, #4b1fa8 70%); color: #fff; }
+.mobile .text { align-self: center; padding: 44px 0; max-width: 34em; }
+.mobile h3 { font-size: 34px; }
+.mobile h3 span { color: var(--gold); }
+.mobile .facts, .mobile a:not(.btn) { color: #fff; }
+.mobile > img { align-self: end; width: 300px; height: 400px; margin-top: 44px; object-fit: cover; object-position: top;
+  border: 6px solid #1d1530; border-bottom: 0; border-radius: 26px 26px 0 0; }
+
+/* Assets for developers */
+.dark { background: var(--ink); color: #fff; }
+.dark .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 56px; align-items: center; }
+.dark p { margin-top: 18px; color: #d9d2ea; }
+.dark dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 34px; margin: 28px 0; }
+.dark dt { color: #d9d2ea; font-size: 15px; }
+.dark dd { order: -1; margin: 0; color: var(--gold); font-size: 34px; font-weight: 800; line-height: 1.2; }
+.dark dl div { display: flex; flex-direction: column; }
+.dark img { width: 100%; border-radius: 14px; }
+
+/* About and contact */
+.about { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px 64px; align-items: start; }
+.about p { margin-top: 16px; }
+.mail { display: inline-block; margin-top: 14px; font-size: clamp(19px, 2.4vw, 25px); font-weight: 700; overflow-wrap: anywhere; }
+.thanks { display: grid; grid-column: 1 / -1; grid-template-columns: 252px minmax(0, 1fr); align-items: center; margin-top: 24px; }
+.thanks img { width: 100%; }
+.thanks .text { padding: 24px 36px; }
+.thanks h3 { font-size: 24px; }
+.thanks .text p { margin-top: 10px; max-width: 38em; }
+
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 26px; padding-top: 26px; padding-bottom: 34px; }
+footer p { margin-right: auto; }
+
+@media (max-width: 900px) {
+  .hero, .wide, .dark .wrap, .about { grid-template-columns: minmax(0, 1fr); }
+  .hero { gap: 34px; padding-top: 26px; padding-bottom: 72px; }
+  .hero p { margin: 16px 0 24px; }
+  .dark .wrap { gap: 36px; }
+  .about { gap: 44px; }
+  .thanks { margin-top: 0; }
+  .wide > img { aspect-ratio: 16 / 10; }
+  .wide .text { padding: 28px 32px 32px; }
+  .mobile { grid-template-columns: minmax(0, 1fr) 210px; gap: 28px; padding: 0 32px; }
+  .mobile > img { width: 210px; height: 300px; }
+  section { padding: 56px 0; }
+}
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .wrap { padding-left: 18px; padding-right: 18px; }
+  .hero p { font-size: 17px; }
+  .covers { gap: 10px; }
+  .covers a:nth-child(even) { transform: translateY(18px); }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .card .text, .wide .text { padding: 22px 20px 24px; }
+  .mobile { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 20px; }
+  .mobile .text { padding: 28px 0 0; }
+  .mobile > img { justify-self: center; margin-top: 28px; }
+  .dark dl { gap: 0 24px; }
+  .dark dd { font-size: 28px; }
+  .thanks { grid-template-columns: minmax(0, 1fr); }
+  .thanks .text { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="top">
+<a class="skip" href="#games">Skip to the games</a>
+<header class="wrap bar">
+<a class="brand" href="index.html">Max <span>Fragman</span></a>
+<nav aria-label="Main">
+<a href="#games">Games</a>
+<a href="#assets">3D assets</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+<div class="wrap hero">
+<div>
+<h1>Independent games and 3D assets</h1>
+<p>Max Fragman makes and publishes games for Windows and Linux, with an Android game on the way, and 3D models for other developers.</p>
+<div class="actions">
+<a class="btn gold" href="#games">See the games</a>
+</div>
+</div>
+<div class="covers">
+<a href="#market-open"><img src="img/cover-market-open.webp" width="630" height="500" alt="Market Open: a green Open sign on a shop door"></a>
+<a href="#egg"><img src="img/cover-egg.webp" width="630" height="500" alt="EGG: a bearded pixel-art digger beside a deep hole"></a>
+<a href="#bounce-dig"><img src="img/cover-bounce-dig.webp" width="630" height="500" alt="Bounce Dig: a white ball breaking into a tower of cubes"></a>
+<a href="#assets"><img src="img/cover-space-rocks.webp" width="630" height="500" alt="43 Space Rocks: meteorites floating in space"></a>
+</div>
+</div>
+</div>
+
+<main>
+<section id="games">
+<div class="wrap">
+<h2>Games</h2>
+<p class="lead">The PC games are on itch.io, ready to download.</p>
+
+<article class="card wide" id="menair">
+<img src="img/menair.webp" width="630" height="500" alt="Menair: a standing stone in a dark field at night">
+<div class="text">
+<h3>Menair</h3>
+<p class="quote">“Every brave monkey shall be provided with a femur.”</p>
+<p>A short, atmospheric walking simulator with a mystery to explore and more than one ending.</p>
+<p class="facts">Windows. Adventure, horror. Name your own price.</p>
+<div class="actions"><a class="btn" href="https://maxfragman.itch.io/menair">Get Menair</a></div>
+</div>
+</article>
+
+<div class="pair">
+<article class="card" id="market-open">
+<img src="img/market-open.webp" width="1280" height="960" loading="lazy" alt="Market Open in French: a customer asks for lychees, melons, kale and pumpkins">
+<div class="text">
+<h3>Market Open</h3>
+<p>Serve customers at a market stall and learn the names of fruit and vegetables in English, French and Turkish. The difficulty follows how well you do.</p>
+<p class="facts">Windows. Educational, puzzle. Paid, with a free demo.</p>
+<div class="actions"><a class="btn" href="https://maxfragman.itch.io/market-open">Get Market Open</a> <a href="https://maxfragman.itch.io/market-open-demo">Try the free demo</a></div>
+</div>
+</article>
+
+<article class="card" id="egg">
+<img src="img/egg.webp" width="1278" height="720" loading="lazy" alt="EGG: the clue “That’s _!” with the letters C, O, O and one left to guess">
+<div class="text">
+<h3>EGG | Endless Guessing Game</h3>
+<p>Guess the word, dig deeper, and sharpen your English on the way, whether you’re preparing for a test or just levelling up.</p>
+<p class="facts">Windows and Linux. Educational, word game. In development. Name your own price.</p>
+<div class="actions"><a class="btn" href="https://maxfragman.itch.io/egg">Get EGG</a></div>
+</div>
+</article>
+</div>
+
+<article class="card mobile" id="bounce-dig">
+<div class="text">
+<h3>Bounce <span>Dig</span></h3>
+<p class="quote">Coming soon to Android</p>
+<p>A one-thumb arcade game. Drag to steer a bouncing ball, crack the cubes under it and dig down, layer by layer.</p>
+<p class="facts"><a href="bounce-dig-terms-of-service.html">Terms of Service</a> and <a href="bounce-dig-privacy-policy.html">Privacy Policy</a></p>
+</div>
+<img src="img/bounce-dig.webp" width="540" height="960" loading="lazy" alt="Bounce Dig on a phone: a layer of cubes crumbling under the ball">
+</article>
+</div>
+</section>
+
+<section class="dark" id="assets">
+<div class="wrap">
+<div>
+<h2>Space rocks for your own game</h2>
+<p>Built from 3D scans of real Apollo lunar samples and meteorites, each in a low-poly version and a close-up version of about 1,000 triangles. Use them in any personal or commercial game, film or app.</p>
+<dl>
+<div><dt>rocks</dt><dd>43</dd></div>
+<div><dt>models</dt><dd>86</dd></div>
+<div><dt>px textures</dt><dd>1024</dd></div>
+</dl>
+<div class="actions"><a class="btn gold" href="https://maxfragman.itch.io/space-rock-asteroid-meteorite">Get the asset pack</a></div>
+</div>
+<img src="img/space-rocks.webp" width="1600" height="900" loading="lazy" alt="All 43 rocks side by side: 22 Apollo lunar samples and 21 meteorites">
+</div>
+</section>
+
+<section id="about">
+<div class="wrap about">
+<div>
+<h2>About</h2>
+<p>Max Fragman is an independent game maker and publisher. The games run from Menair, an eerie walk at night, to Market Open and EGG, which teach vocabulary as you play. The 3D assets bring scans of real rocks to other developers’ projects.</p>
+<p>New releases, updates and development notes appear on <a href="https://maxfragman.itch.io/">maxfragman.itch.io</a>.</p>
+</div>
+<div id="contact">
+<h2>Contact</h2>
+<p>Questions about a game, an asset pack or your data:</p>
+<a class="mail" href="mailto:maxfragman@gmail.com">maxfragman@gmail.com</a>
+</div>
+<article class="card thanks">
+<img src="img/certificate.webp" width="630" height="500" loading="lazy" alt="Poster: Get your certificate! Freedom to play, freedom to create, freedom to choose.">
+<div class="text">
+<h3>Certificate of Appreciation</h3>
+<p>A one-page PDF that thanks players for their support and speaks up for the freedom to play, create and choose.</p>
+<p><a href="https://maxfragman.itch.io/certificate-of-appreciation">Get the certificate</a></p>
+</div>
+</article>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<p>© 2026 Max Fragman</p>
+<a href="https://maxfragman.itch.io/">itch.io</a>
+<a href="bounce-dig-terms-of-service.html">Bounce Dig Terms</a>
+<a href="bounce-dig-privacy-policy.html">Bounce Dig Privacy</a>
+</div>
+</footer>
+</body>
+</html>
